@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dulce Esencia</title>
+  <link rel="icon" type="image/png" href="img/logo2.png"/>
+  <meta name="description" content="Dulce Esencia — Pastelería artesanal. Tartas, postres y dulces hechos con amor." />
+  <link rel="stylesheet" href="Dulce-esencia-styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img class="logo" src="img/logo.jpeg" alt="Logo de Dulce Esencia" style="width:56px;height:56px;border-radius:10px;object-fit:cover;" />
+        <div>
+          <div style="font-weight:800">Dulce Esencia</div>
+          <div style="font-size:0.85rem;color:var(--muted)">Postres frios</div>
+        </div>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="cta" href="#pedir">Pedir ahora</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container hero" id="inicio">
+    <div class="hero-left">
+      <h1>Sabores que cuentan historias</h1>
+      <p>En Dulce Esencia preparamos postres y tartas artesanales con ingredientes seleccionados y mucho amor. Encarga tu postre para hoy o personaliza uno para esa ocasión especial.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#pedir">Encargar ahora</a>
+        <a class="btn-outline" href="#productos">Ver productos</a>
+      </div>
+
+      <div class="search" role="search" aria-label="Buscar productos">
+        <input type="search" id="q" name="q" placeholder="Buscar: tartas, cupcakes, macarons..." />
+        <button type="button" onclick="performSearch()">Buscar</button>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="false">
+      <img src="img/destacado.jpg" alt="Imagen destacada de postres"/>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="grid">
+      <section>
+        <section id="productos" class="productos-section" style="margin-bottom:20px;">
+  <div class="card productos-wrap">
+    <h2>Productos destacados</h2>
+
+
+    <!-- Galería de productos -->
+    <div class="productos-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:20px;">
+      <div class="producto" style="text-align:center;">
+        <img src="img/chocolate.jpg" alt="tres leches de chocolate" style="width:100%;border-radius:12px;object-fit:cover;" />
+        <p>tres leches de chocolate</p>
+      </div>
+      <div class="producto" style="text-align:center;">
+        <img src="img/oreo.jpg" alt="Cheesecake de maracuyá" style="width:100%;border-radius:12px;object-fit:cover;" />
+        <p>tres leches de oreo</p>
+      </div>
+      <div class="producto" style="text-align:center;">
+        <img src="img/fresa.jpg" alt="Macarons surtidos" style="width:100%;border-radius:12px;object-fit:cover;" />
+        <p>tres leches de fresa</p>
+      </div>
+      <div class="producto" style="text-align:center;">
+        <img src="img/combinado.jpg" alt="Cupcakes artesanales" style="width:100%;border-radius:12px;object-fit:cover;" />
+        <p>tres leches combinado</p>
+      </div>
+      <div class="producto" style="text-align:center;">
+        <img src="img/fresas.webp" alt="Cupcakes artesanales" style="width:100%;border-radius:12px;object-fit:cover;" />
+        <p>fresas con crema</p>
+      </div>
+      <div class="producto" style="text-align:center;">
+        <img src="img/surtido.jpg" alt="Cupcakes artesanales" style="width:100%;border-radius:12px;object-fit:cover;" />
+        <p>tres leches mix</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <div class="card" style="margin-top:0">
+          <h3>Video — Nuestro proceso</h3>
+          <div class="video-wrapper" style="margin-top:0;padding-top:0;">
+            <video width="100%" height="360" controls poster="img/destacado.jpg" style="border-radius:12px;display:block;margin:0 auto;">
+              <source src="img/video.mp4" type="video/mp4">
+              Tu navegador no soporta el video HTML5.
+            </video>
+          </div>
+        </div>
+      </section>
+
+
+      <aside>
+        <div class="card" id="pedir">
+          <h3>Haz tu pedido</h3>
+          <form id="orderForm" onsubmit="submitForm(event)">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" required placeholder="Tu nombre" />
+
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" required placeholder="tunombre@email.com" />
+
+            <label for="producto">Producto</label>
+            <select id="producto" name="producto">
+              <option>tres leches de oreo</option>
+              <option>tres leches de fresa</option>
+              <option>tres leches de chocolate</option>
+              <option>fresas con crema</option>
+            </select>
+
+            <label for="mensaje">Detalles / Fecha de entrega</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Indica fecha, tamaño y cualquier personalización"></textarea>
+
+            <button type="submit">Enviar pedido</button>
+          </form>
+        </div>
+
+        <section id="sobre-nosotros" class="card" style="margin-top:25px;padding:22px;">
+    <h2>Sobre nosotros</h2>
+
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
+    
+    <p style="flex:1;min-width:260px;">
+      Somos un emprendimiento de postres dedicado a ofrecerte sabores que enamoran.
+      Cada receta se prepara con ingredientes seleccionados, técnicas artesanales 
+      y mucho amor. Nuestro objetivo es brindarte postres frescos, de calidad y con 
+      ese toque casero que nos caracteriza.
+    </p>
+
+    
+    <div style="flex:1;min-width:260px;">
+      <img src="img/mani.jpg" alt="Postre representativo" 
+      style="width:100%;border-radius:14px;object-fit:cover;">
+      
+    </div>
+
+    </div>
+    </section>
+
+        <div class="card" style="margin-top:18px" id="contacto">
+          <h4>Contacto</h4>
+          <p class="contact">Tel: <a href="tel:+573001234567">+57 300 123 4567</a><br>
+          Email: <a href="mailto:hola@dulceesencia.com">hola@dulceesencia.com</a><br>
+          Dirección: Calle Dulzura 123, Cartagena, Colombia</p>
+
+          <p style="margin-top:12px"><strong>Horario:</strong><br>
+          Lun–Sáb: 8:00AM – 6:00PM</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Dulce Esencia</strong>
+          <div style="color:var(--muted);margin-top:6px">postras frios</div>
+        </div>
+        <div style="text-align:right;color:var(--muted)">
+          <div>Síguenos:</div>
+          <div style="margin-top:6px">Instagram • Facebook • TikTok</div>
+          <div style="margin-top:12px">&copy; <span id="year"></span> Dulce Esencia. Todos los derechos reservados.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function performSearch(){
+      var q = document.getElementById('q').value.trim();
+      if(!q){alert('Por favor ingresa un término de búsqueda.');return}
+      alert('Buscando: ' + q);
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      var name = document.getElementById('name').value || 'Cliente';
+      alert('Gracias, ' + name + '! Tu pedido ha sido enviado.');
+      document.getElementById('orderForm').reset();
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
